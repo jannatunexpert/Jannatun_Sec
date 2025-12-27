@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Most. Jannatun Nime</title>
+    <link rel="icon" type="image/png" href="https://i.imgur.com/nQTB1j9.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Base Styling to replicate the dark theme and font of the original */
+        :root {
+            --bg-color: #081b29; /* Deep dark blue */
+            --second-bg-color: #112e42; /* Slightly lighter dark blue */
+            --text-color: #ededed; /* Off-white */
+            --main-color: #00abf0; /* Bright accent blue/cyan */
+            --neon-pink: #ff00ff; /* Added for the neon effect */
+            --neon-blue: #00bfff; /* Added for the neon effect */
+        }
+        /* ... (Rest of the CSS code remains the same) ... */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            outline: none;
+            scroll-behavior: smooth;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            font-size: 62.5%; /* 1rem = 10px for easy scaling */
+            overflow-x: hidden;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* ------------------------------------- */
+        /* Header Design (MODIFIED FOR ANIMATED BORDER/GLOW) */
+        /* ------------------------------------- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 9%;
+            background: transparent; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: .3s;
+            /* Border and shadow setup for the effect */
+            border-bottom: 2px solid transparent; 
+        }
+
+        .header.sticky {
+            /* Glass/Frosted Effect on Scroll */
+            background: rgba(8, 27, 41, 0.85); 
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px); 
+            -webkit-backdrop-filter: blur(10px); 
+            
+            /* Animated Glow Effect */
+            border-bottom-color: var(--main-color);
+            box-shadow: 0 0 10px var(--main-color); /* Initial glow */
+            animation: headerGlow 2s infinite alternate; /* Subtle breathing glow */
+        }
+        
+        @keyframes headerGlow {
+            0% {
+                box-shadow: 0 0 10px var(--main-color), 0 0 0 rgba(0, 0, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 20px var(--main-color), 0 0 5px rgba(0, 171, 240, 0.5);
+            }
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .navbar a {
+            font-size: 1.7rem;
+            color: var(--text-color);
+            font-weight: 500;
+            margin-left: 3.5rem;
+            transition: .3s;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            color: var(--main-color);
+        }
+
+        #menu-icon {
+            font-size: 3.6rem;
+            color: var(--text-color);
+            cursor: pointer;
+            display: none;
+        }
+
+        /* Section Styling */
+        section {
+            min-height: 100vh;
+            padding: 10rem 9% 2rem;
+        }
+        
+        /* Utility Classes */
+        .heading {
+            font-size: 5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .heading span {
+            color: var(--main-color);
+        }
+
+        /* ------------------------------------- */
+        /* Home Section Styling (MODIFIED FOR SPACE ANIMATION) */
+        /* ------------------------------------- */
+
+        .home {
+            position: relative; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 9%;
+            background: var(--bg-color); 
+            overflow: hidden; 
+            
+            /* Space background with moving stars */
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(255,255,255,0.8) 1px, transparent 1px),
+                radial-gradient(circle at 90% 20%, rgba(255,255,255,0.7) 1px, transparent 1px),
+                radial-gradient(circle at 30% 70%, rgba(255,255,255,0.6) 1px, transparent 1px),
+                radial-gradient(circle at 70% 80%, rgba(255,255,255,0.5) 1px, transparent 1px),
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.9) 1px, transparent 1px);
+            background-size: 200px 200px, 300px 300px, 400px 400px, 500px 500px, 600px 600px; 
+            animation: moveSpace 60s linear infinite; 
+        }
+
+        @keyframes moveSpace {
+            from {
+                background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+            }
+            to {
+                background-position: 
+                    2000px 2000px, 
+                    1500px 1500px, 
+                    1000px 1000px, 
+                    500px 500px, 
+                    250px 250px; 
+            }
+        }
+
+
+        .home-content {
+            max-width: 60rem;
+        }
+
+        .home-content .greeting-text {
+            font-size: 4.0rem; 
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .home-content h1 {
+            font-size: 5.6rem; 
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .home-content .text-animate {
+            position: relative;
+            width: 40rem; 
+        }
+
+        /* CUSTOMIZATION: Adjusted font-size to fit in one line */
+        .home-content .text-animate h3 {
+            font-size: 2.8rem; 
+            font-weight: 700;
+            color: var(--main-color);
+            -webkit-text-stroke: 0;
+            background-image: none;
+            background-repeat: no-repeat;
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-position: 0 0;
+            animation: none;
+        }
+        
+        /* Add a cursor style for the typing effect */
+        .typed-cursor {
+            color: var(--main-color);
+            font-size: 2.8rem; 
+            opacity: 1;
+            animation: typed-cursor-blink 0.7s infinite;
+        }
+        @keyframes typed-cursor-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+
+        .home-content p {
+            font-size: 1.6rem;
+            margin: 1.5rem 0 2.5rem;
+        }
+        
+        .btn-box {
+            position: relative;
+            display: flex;
+            gap: 1.5rem;
+            height: 5rem;
+        }
+        
+        .home .btn-box {
+            width: 32rem;
+        }
+
+        .btn-box a {
+            position: relative;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: auto;
+            min-width: 15rem;
+            height: 100%;
+            background: var(--main-color);
+            border: .2rem solid var(--main-color);
+            border-radius: .8rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: .1rem;
+            color: var(--bg-color);
+            z-index: 1;
+            overflow: hidden;
+            transition: .5s;
+            padding: 0 20px;
+        }
+        
+        .home .btn-box a:nth-child(2) {
+            background: transparent;
+            color: var(--main-color);
+        }
+
+        .btn-box a:hover {
+            color: var(--main-color);
+        }
+        .home .btn-box a:nth-child(2):hover {
+            color: var(--bg-color);
+        }
+
+        .btn-box a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--bg-color);
+            z-index: -1;
+            transition: .5s;
+        }
+        
+        .home .btn-box a:nth-child(2)::before {
+            background: var(--main-color);
+        }
+        
+        .btn-box a:hover::before {
+            width: 100%;
+        }
+
+        /* Home Image Styling - Using the new large, absolute style */
+        .home-img-container {
+            position: absolute; 
+            right: 0; 
+            bottom: 0; 
+            width: 50vw; 
+            height: 100vh; 
+            display: flex;
+            justify-content: flex-end; 
+            align-items: flex-end; 
+            z-index: 2; 
+            pointer-events: none; 
+        }
+        
+        .home-img-container img {
+            width: 100%; 
+            height: auto; 
+            max-height: 100%; 
+            object-fit: cover; 
+            object-position: bottom; 
+            border-radius: 0; 
+            filter: drop-shadow(0 0 25px rgba(0, 171, 240, 0.5)); 
+            transition: filter 0.5s ease;
+        }
+        
+        .home-img-container img:hover {
+            filter: drop-shadow(0 0 40px rgba(0, 171, 240, 0.8));
+        }
+
+
+        /* ------------------------------------- */
+        /* About Section Styling */
+        /* ------------------------------------- */
+
+        .about {
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            background: var(--second-bg-color);
+            padding-bottom: 6rem;
+            text-align: center;
+        }
+        /* About Content Wrapper for better structure */
+        .about-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 90rem;
+            margin-top: 2rem;
+        }
+
+        .about-img {
+            position: relative;
+            width: 25rem;
+            height: 25rem;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-img img {
+            width: 90%;
+            border-radius: 50%;
+            border: .2rem solid var(--main-color);
+        }
+
+        .about-img .circle-spin {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border-top: .2rem solid var(--second-bg-color);
+            border-bottom: .2rem solid var(--second-bg-color);
+            border-left: .2rem solid var(--main-color);
+            border-right: .2rem solid var(--main-color);
+            animation: spin 8s linear infinite;
+        }
+
+        .about-content {
+            text-align: center;
+            max-width: 75rem;
+            margin-bottom: 4rem; 
+        }
+
+        .about-content h3 {
+            font-size: 2.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            font-size: 1.6rem;
+            margin: 2rem 0 3rem;
+        }
+        
+        .btn-box.btns {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .btn-box.btns a {
+            width: 18rem;
+            height: 5rem;
+            background: var(--main-color);
+            color: var(--bg-color);
+            border: .2rem solid var(--main-color);
+        }
+        
+        .btn-box.btns a::before {
+             background: var(--bg-color);
+        }
+        .btn-box.btns a:hover {
+            color: var(--main-color);
+        }
+        .btn-box.btns a:hover::before {
+            width: 100%;
+        }
+
+        /* New Skills Section Styling (Previous content restored) */
+        .skills-section {
+            width: 100%;
+            max-width: 90rem;
+            padding: 2rem;
+            text-align: left;
+        }
+        .skills-section h3 {
+            font-size: 3rem;
+            color: var(--main-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        .skill-box {
+            background: var(--bg-color);
+            border: 2px solid var(--main-color);
+            padding: 1.5rem 2.5rem;
+            border-radius: 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            min-width: 15rem;
+            flex: 1 1 200px; 
+        }
+        .skill-box:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 0 15px var(--main-color);
+        }
+        .skill-box i {
+            font-size: 3.5rem;
+            color: var(--main-color);
+            margin-bottom: 0.5rem;
+        }
+        .skill-box p {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin: 0;
+            color: var(--text-color);
+        }
+
+
+        /* ------------------------------------- */
+        /* Services Section Styling (Previous content restored) */
+        /* ------------------------------------- */
+
+        .services {
+            padding-bottom: 8rem;
+        }
+
+        .services h2 {
+            margin-bottom: 5rem;
+        }
+
+        .services-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            justify-content: center; 
+        }
+        
+        /* Set all boxes to 3-column width for consistency */
+        .services-container .services-box {
+            flex: 0 0 calc(33.33% - 2rem); 
+            max-width: calc(33.33% - 2rem); 
+            
+            min-width: 25rem; 
+            background: var(--second-bg-color);
+            padding: 3rem 2rem 4rem;
+            border-radius: 2rem;
+            text-align: center;
+            border: .2rem solid var(--bg-color);
+            transition: .5s ease;
+        }
+        
+        @media (max-width: 1200px) {
+            .services-container .services-box {
+                flex: 1 1 45%; 
+                max-width: 45%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .services-container .services-box {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+        }
+
+
+        .services-container .services-box:hover {
+            border-color: var(--main-color);
+            transform: scale(1.02);
+        }
+
+        .services-box i {
+            font-size: 7rem;
+            color: var(--main-color);
+        }
+
+        .services-box h3 {
+            font-size: 2.6rem;
+        }
+
+        .services-box p {
+            font-size: 1.6rem;
+            margin: 1rem 0 3rem;
+        }
+        
+        .services-box .btn-box {
+            justify-content: center;
+            width: 100%;
+            height: 4rem;
+        }
+        .services-box .btn-box a {
+            min-width: 12rem;
+            font-size: 1.6rem;
+        }
+        
+        /* ------------------------------------- */
+        /* Portfolio Section Styling (Previous content restored) */
+        /* ------------------------------------- */
+
+        .portfolio {
+            background: var(--second-bg-color);
+        }
+
+        .portfolio-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(35rem, 1fr)); 
+            gap: 2.5rem;
+        }
+
+        .portfolio-container .portfolio-box {
+            position: relative;
+            border-radius: 2rem;
+            box-shadow: 0 0 1rem rgba(0, 0, 0, .1);
+            overflow: hidden;
+            display: flex;
+        }
+
+        .portfolio-box img {
+            width: 100%;
+            transition: .5s ease;
+            opacity: 0.7;
+        }
+
+        .portfolio-box:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-box .portfolio-layer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, .1), var(--main-color));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 0 4rem;
+            transform: translateY(100%);
+            transition: .5s ease;
+        }
+
+        .portfolio-box:hover .portfolio-layer {
+            transform: translateY(0);
+        }
+
+        .portfolio-layer h4 {
+            font-size: 3rem;
+            color: var(--text-color);
+        }
+
+        .portfolio-layer p {
+            font-size: 1.6rem;
+            margin: .3rem 0 1rem;
+            color: var(--text-color);
+        }
+
+        .portfolio-layer a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 5rem;
+            height: 5rem;
+            background: var(--text-color);
+            border-radius: 50%;
+        }
+
+        .portfolio-layer a i {
+            font-size: 2rem;
+            color: var(--second-bg-color);
+        }
+        
+        /* ------------------------------------- */
+        /* Testimonials Section Styling (Previous content restored) */
+        /* ------------------------------------- */
+        
+        .testimonials {
+            min-height: auto; 
+            padding: 8rem 9% 6rem;
+            background: var(--bg-color);
+        }
+        
+        .testimonial-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem; 
+            margin-top: 4rem; 
+        }
+        
+        .testimonial-box {
+            flex: 0 0 calc(50% - 1rem); 
+            max-width: calc(50% - 1rem);
+            min-width: 30rem;
+            background: var(--second-bg-color);
+            padding: 2rem; 
+            border-radius: 1rem; 
+            border: 0.2rem solid var(--main-color);
+            text-align: center;
+            box-shadow: 0 0 1rem rgba(0, 171, 240, 0.2);
+            transition: 0.5s ease;
+            margin: 0;
+        }
+        
+        .testimonial-box:hover {
+            transform: translateY(-0.5rem); 
+            box-shadow: 0 0.5rem 1.5rem rgba(0, 171, 240, 0.4);
+        }
+        
+        .testimonial-box .client-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem; 
+            justify-content: center;
+        }
+        
+        .testimonial-box .client-info img {
+            width: 6rem; 
+            height: 6rem; 
+            border-radius: 50%;
+            object-fit: cover;
+            border: 0.3rem solid var(--main-color);
+        }
+        
+        .testimonial-box .client-details h4 {
+            font-size: 2.0rem; 
+            font-weight: 600;
+            color: var(--main-color);
+        }
+        
+        .testimonial-box .client-details p {
+            font-size: 1.3rem; 
+            color: var(--text-color);
+            margin: 0;
+        }
+        
+        .testimonial-box .review {
+            font-size: 1.5rem; 
+            font-style: italic;
+            line-height: 1.5; 
+            text-align: left;
+            padding: 0 0.5rem; 
+        }
+        
+        /* Testimonial Media Query for 1 column on small screens */
+        @media (max-width: 991px) {
+            .testimonial-box {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+        }
+        
+        /* ------------------------------------- */
+        /* Contact Section Styling (Previous content restored) */
+        /* ------------------------------------- */
+
+        .contact {
+            background: var(--second-bg-color); 
+        }
+        .contact h2 {
+            margin-bottom: 3rem;
+        }
+
+        .contact form {
+            max-width: 70rem;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact form .input-box {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .contact form .input-box .input-field {
+            position: relative;
+            width: 49%;
+            margin: .8rem 0;
+        }
+
+        .contact form .input-box .input-field input,
+        .contact form .textarea-field textarea {
+            width: 100%;
+            height: 100%;
+            padding: 1.5rem;
+            font-size: 1.6rem;
+            color: var(--text-color);
+            background: transparent;
+            border-radius: .6rem;
+            border: .2rem solid var(--main-color);
+        }
+
+        .contact form .textarea-field {
+            margin: .8rem 0 2.7rem;
+            width: 100%;
+            height: 10rem;
+        }
+
+        .contact form .textarea-field textarea {
+            resize: none;
+        }
+        
+        .contact form .btn-box {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ------------------------------------- */
+        /* Footer Styling (Previous content restored) */
+        /* ------------------------------------- */
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 2rem 9%;
+            background: var(--bg-color); 
+        }
+
+        .footer-text p {
+            font-size: 1.6rem;
+        }
+
+        .footer-iconTop a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: .8rem;
+            background: var(--main-color);
+            border-radius: .8rem;
+            transition: .5s ease;
+        }
+
+        .footer-iconTop a:hover {
+            box-shadow: 0 0 1rem var(--main-color);
+        }
+
+        .footer-iconTop a i {
+            font-size: 2.4rem;
+            color: var(--second-bg-color);
+        }
+
+        /* ------------------------------------- */
+        /* KEYFRAME ANIMATIONS & MEDIA QUERIES */
+        /* ------------------------------------- */
+        .animate {
+            animation: showRight 1s ease forwards;
+            animation-delay: calc(.3s * var(--i));
+        }
+
+        .animate.scroll-fade-in {
+            opacity: 0;
+            transform: translateY(100px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .animate.scroll-fade-in.show-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @keyframes homeTextFill {
+            0%, 10% { background-position: -33rem 0; }
+            100% { background-position: 0 0; }
+        }
+        
+        @keyframes neonGlowPulse {
+            0%, 100% {
+                box-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-pink), 0 0 30px var(--main-color);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 15px var(--neon-blue), 0 0 30px var(--neon-pink), 0 0 50px var(--main-color);
+                transform: scale(1.02);
+            }
+        }
+        
+        @keyframes spin {
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+        
+        @keyframes showRight {
+            100% {
+                transform: translate(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Mobile adjustment for the Home Text */
+        @media (max-width: 991px) {
+            .home-content .text-animate h3 {
+                font-size: 2.5rem; 
+            }
+            .typed-cursor {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 2rem 5%;
+            }
+            .home {
+                padding: 0 5%;
+                flex-direction: column; 
+                justify-content: center;
+                align-items: center; 
+            }
+            section {
+                padding: 10rem 5% 2rem;
+            }
+            .footer {
+                padding: 2rem 5%;
+            }
+            .header {
+                background: var(--bg-color); 
+                backdrop-filter: none; 
+                animation: none; 
+                box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+            }
+            #menu-icon {
+                display: block;
+            }
+            .navbar {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: 1rem 5%;
+                background: rgba(8, 27, 41, 0.95);
+                border-top: 1px solid var(--main-color);
+                box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+                display: none; 
+                flex-direction: column;
+                z-index: 99;
+            }
+            .navbar.active {
+                display: flex;
+            }
+            .navbar a {
+                display: block;
+                margin: 1rem 0;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                padding-bottom: 1rem;
+            }
+            .navbar a:last-child {
+                border-bottom: none;
+            }
+            
+            /* Home Image for Mobile (Restored to previous settings but kept positioning for consistency) */
+            .home-img-container {
+                position: relative; /* Change to relative on mobile for proper stacking */
+                width: 80%; 
+                height: 400px; 
+                max-width: 400px; 
+                margin-top: 3rem;
+                justify-content: center;
+                align-items: flex-end; 
+                order: 1; /* Puts image above text on mobile */
+            }
+            .home-img-container img {
+                object-fit: contain; 
+                object-position: center bottom; 
+            }
+
+            .home-content {
+                max-width: 100%;
+                text-align: center;
+                order: 2; /* Puts text below image on mobile */
+                margin-top: 2rem;
+            }
+            .home-content h1 {
+                font-size: 4rem;
+            }
+            .home-content .greeting-text {
+                font-size: 3rem;
+            }
+            .home-content .text-animate {
+                width: 100%;
+                justify-content: center;
+                display: flex;
+            }
+            .home .btn-box {
+                width: 100%;
+                justify-content: center;
+            }
+            /* Adjust space background for smaller screens */
+            .home {
+                background-size: 150px 150px, 200px 200px, 250px 250px, 300px 300px, 350px 350px;
+            }
+            @keyframes moveSpace {
+                from {
+                    background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+                }
+                to {
+                    background-position: 
+                        1500px 1500px, 
+                        1000px 1000px, 
+                        750px 750px, 
+                        400px 400px, 
+                        200px 200px;
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="#home" class="logo">Jannatun_Sec</a> 
+        <div id="menu-icon" class="fas fa-bars"></div>
+        <nav class="navbar">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#testimonials">Testimonials</a> 
+        </nav>
+    </header>
+
+    <section class="home" id="home">
+        <div class="home-content">
+            <h3 class="greeting-text animate" style="--i:1;">Hey there</h3>
+            <h1 class="animate" style="--i:2;">I'm Jannatun Nime</h1>
+            <div class="text-animate">
+                <h3 id="typed-text" class="animate" style="--i:3;"></h3> 
+            </div>
+            <p class="animate" style="--i:4;">
+                A highly dedicated and results-driven professional specializing in security, investigation, and digital defense. I turn complex challenges into simple, secure solutions.
+            </p>
+
+            <div class="btn-box animate" style="--i:5;">
+                <a href="https://www.upwork.com/freelancers/~01b5e32a874aa3167e?mp_source=share" target="_blank">Upwork</a> 
+                <a href="https://www.fiverr.com/jannatun_expert" target="_blank">Fiverr</a> 
+            </div>
+            
+            <div class="social-media animate" style="--i:6; margin-top: 3rem;">
+                <a href="https://www.instagram.com/jannatun_expert/" style="--i:7;" class="inline-flex justify-center items-center w-12 h-12 bg-transparent border-2 border-main-color rounded-full text-main-color text-2xl transition duration-500 hover:bg-main-color hover:text-bg-color hover:shadow-main-color hover:shadow-md mr-3"><i class="fab fa-instagram"></i></a>
+                <a href="https://x.com/MostNime62106" style="--i:8;" class="inline-flex justify-center items-center w-12 h-12 bg-transparent border-2 border-main-color rounded-full text-main-color text-2xl transition duration-500 hover:bg-main-color hover:text-bg-color hover:shadow-main-color hover:shadow-md mr-3"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.linkedin.com/in/jannatunexpert/" style="--i:9;" class="inline-flex justify-center items-center w-12 h-12 bg-transparent border-2 border-main-color rounded-full text-main-color text-2xl transition duration-500 hover:bg-main-color hover:text-bg-color hover:shadow-main-color hover:shadow-md mr-3"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/jannatunexpert" style="--i:10;" class="inline-flex justify-center items-center w-12 h-12 bg-transparent border-2 border-main-color rounded-full text-main-color text-2xl transition duration-500 hover:bg-main-color hover:text-bg-color hover:shadow-main-color hover:shadow-md"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+
+        <div class="home-img-container">
+            <img src="https://i.imgur.com/frhXk0E.png" alt="Profile Picture">
+        </div>
+    </section>
+    
+    <section class="about" id="about">
+        <h2 class="heading animate scroll-fade-in">About <span>Me</span></h2>
+
+        <div class="about-wrapper">
+            <div class="about-img animate scroll-fade-in">
+                <img src="https://i.imgur.com/0tQDwro.png" alt="Profile Image">
+                <span class="circle-spin"></span>
+            </div>
+
+            <div class="about-content animate scroll-fade-in">
+                <h3>Cyber Security Specialist  ||  WordPress Security Expert</h3>
+                <p>
+                    Hey there! I'm Jannatun who is working professionally With a strong background in web security and digital investigation, I focus on protecting web applications and utilizing open-source intelligence. My expertise lies in proactive security auditing and implementing robust WordPress defense strategies to ensure maximum online safety. I am committed to delivering excellence in every project.
+                </p>
+                <div class="btn-box btns">
+                    <a href="https://drive.google.com/file/d/1EjVU1Hx9XfoiGN4nGacyDVu2svYF-OOl/view?usp=sharing" download="S_M_Jamiul_Islam_CV.pdf" class="animate" style="--i:6;">Download CV</a>
+                </div>
+            </div>
+
+            <div class="skills-section">
+                <h3>My Top <span>Skills</span></h3>
+                <div class="skills-grid">
+                    <div class="skill-box animate scroll-fade-in" style="--i:7;">
+                        <i class="fa-solid fa-user-secret"></i>
+                        <p>Penetration Testing (VAPT)</p>
+                    </div>
+                    <div class="skill-box animate scroll-fade-in" style="--i:10;">
+                        <i class="fa-solid fa-bug"></i>
+                        <p>Vulnerability Assessment</p>
+                    </div>
+                    <div class="skill-box animate scroll-fade-in" style="--i:8;">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        <p>OSINT & Digital Forensics</p>
+                    </div>
+                    <div class="skill-box animate scroll-fade-in" style="--i:9;">
+                        <i class="fa-brands fa-wordpress-simple"></i>
+                        <p>WordPress Security</p>
+                    </div>
+                    <div class="skill-box animate scroll-fade-in" style="--i:11;">
+                        <i class="fa-solid fa-code-branch"></i>
+                        <p>Shell Scripting (Security)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="heading animate scroll-fade-in">Our <span>Services</span></h2>
+
+        <div class="services-container">
+            <div class="services-box animate scroll-fade-in" style="--i:1;">
+                <i class="fa-solid fa-code"></i>
+                <h3>Web Application Penetration Testing</h3>
+                <p>Comprehensive security audits for web applications (OWASP Top 10) to identify critical vulnerabilities before malicious actors exploit them. We provide detailed remediation reports.</p>
+                <div class="btn-box">
+                    <a href="#">Read More</a>
+                </div>
+            </div>
+
+            <div class="services-box animate scroll-fade-in" style="--i:2;">
+                <i class="fa-solid fa-server"></i>
+                <h3>VAPT & Network Pentesting Service</h3>
+                <p>Full-scale Vulnerability Assessment and Penetration Testing (VAPT) and network-level security audits for internal and external infrastructures to ensure comprehensive defense.</p>
+                <div class="btn-box">
+                    <a href="#">Read More</a>
+                </div>
+            </div>
+            
+            <div class="services-box animate scroll-fade-in" style="--i:3;">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <h3>Security Audit Service</h3>
+                <p>In-depth review of existing security policies, infrastructure configurations, and compliance readiness to establish a strong and defensible security posture for your business.</p>
+                <div class="btn-box">
+                    <a href="#">Read More</a>
+                </div>
+            </div>
+            
+            <div class="services-box animate scroll-fade-in" style="--i:4;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>OSINT Investigation</h3>
+                <p>Advanced open-source intelligence gathering and analysis for risk assessment, threat identification, and supporting digital investigations with legally obtained public data.</p>
+                <div class="btn-box">
+                    <a href="#">Read More</a>
+                </div>
+            </div>
+
+            <div class="services-box animate scroll-fade-in" style="--i:5;">
+                <i class="fa-brands fa-wordpress"></i> <i class="fa-solid fa-lock" style="font-size: 5rem;"></i>
+                <h3>WordPress Security</h3>
+                <p>Specialized defense, hardening, and cleanup services for WordPress sites. Protecting against malware, zero-day exploits, and ensuring the platform is secure and performant.</p>
+                <div class="btn-box">
+                    <a href="#">Read More</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+        <h2 class="heading animate scroll-fade-in">Latest <span>Projects</span></h2>
+
+        <div class="portfolio-container">
+            <div class="portfolio-box animate scroll-fade-in" style="--i:1;">
+                <img src="https://i.imgur.com/aDRxgS6.jpeg" alt="Project 1">
+                <div class="portfolio-layer">
+                    <h4>Pentest Report</h4>
+                    <p>Host IP vulnerability assessment report.</p>
+                    <a href="https://drive.google.com/file/d/1SBAmmggLzXQwQ9_BUc9d-zk7t17iLzoc/view"><i class="fa-solid fa-link"></i></a>
+                </div>
+            </div>
+            <div class="portfolio-box animate scroll-fade-in" style="--i:2;">
+                <img src="https://i.imgur.com/t82IoXa.jpeg" alt="Project 2">
+                <div class="portfolio-layer">
+                    <h4>OSINT</h4>
+                    <p>People Osint and Digital Investigative report.</p>
+                    <a href="https://drive.google.com/file/d/1ToJpMfGd9c96v0XrQKap-2Ykbsj4C57v/view"><i class="fa-solid fa-link"></i></a>
+                </div>
+            </div>
+            <div class="portfolio-box animate scroll-fade-in" style="--i:3;">
+                <img src="https://i.imgur.com/iOxdukA.png" alt="Project 3">
+                <div class="portfolio-layer">
+                    <h4>WordPress Security</h4>
+                    <p>Malware remove and advance security set up.</p>
+                    <a href="https://farhadurrahim.com/"><i class="fa-solid fa-link"></i></a>
+                </div>
+            </div>
+            <div class="portfolio-box animate scroll-fade-in" style="--i:4;">
+                <img src="https://i.imgur.com/pMS9HhX.jpeg" alt="Project 4">
+                <div class="portfolio-layer">
+                    <h4>Bug Report</h4>
+                    <p>Bug hunting and vunerability ssessment report.</p>
+                    <a href="https://drive.google.com/file/d/1bIcsPhaOlwOf7K6Eu9hxs8z14O6kgDqR/view"><i class="fa-solid fa-link"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <h2 class="heading animate scroll-fade-in">Client <span>Testimonials</span></h2>
+        
+        <div class="testimonial-container">
+            <div class="testimonial-box animate scroll-fade-in" style="--i:1;">
+                <div class="client-info">
+                    <img src="https://i.imgur.com/uor6nmP.png" alt="Client 1">
+                    <div class="client-details">
+                        <h4>Tanjim Al Fahim</h4>
+                        <p>CEO, Arena Web Security</p>
+                    </div>
+                </div>
+                <p class="review">"Jannatun's web app penetration testing was incredibly thorough. He found several high-risk vulnerabilities we had completely missed. Highly recommend for top-tier security audit work!"</p>
+            </div>
+
+            <div class="testimonial-box animate scroll-fade-in" style="--i:2;">
+                <div class="client-info">
+                    <img src="https://i.imgur.com/XMcW9dv.jpeg" alt="Client 2">
+                    <div class="client-details">
+                        <h4>Bijoy Chabdra Mondal</h4>
+                        <p>Digital Forensics Expert</p>
+                    </div>
+                </div>
+                <p class="review">"The OSINT investigation support provided was precise and fast. The reports were instrumental in finalizing our case details. Excellent work on uncovering digital footprints."</p>
+            </div>
+            
+            <div class="testimonial-box animate scroll-fade-in" style="--i:3;">
+                <div class="client-info">
+                    <img src="https://i.imgur.com/ld6HRSj.png" alt="Client 3">
+                    <div class="client-details">
+                        <h4>MD Ashif Islam</h4>
+                        <p>Security Analyst, Hackerone & Bugcrowd</p>
+                    </div>
+                </div>
+                <p class="review">"Her VAPT report on our internal network was the most comprehensive analysis we've ever received. The actionable steps were clearly defined and highly effective."</p>
+            </div>
+
+            <div class="testimonial-box animate scroll-fade-in" style="--i:4;">
+                <div class="client-info">
+                    <img src="https://i.imgur.com/HAnF1NJ.jpeg" alt="Client 4">
+                    <div class="client-details">
+                        <h4>Farhadur Raim</h4>
+                        <p>Founder, Themeknit Web Agency</p>
+                    </div>
+                </div>
+                <p class="review">"After a security breach, Jamiul provided immediate and effective WordPress hardening and cleanup. Our site is now faster and much more secure. A lifesaver!"</p>
+            </div>
+            
+            <div class="testimonial-box animate scroll-fade-in" style="--i:5;">
+                <div class="client-info">
+                    <img src="https://i.imgur.com/6ErjUiz.png" alt="Client 5">
+                    <div class="client-details">
+                        <h4>Arena Web Security</h4>
+                        <p>Cybersecurity Company, 2012</p>
+                    </div>
+                </div>
+                <p class="review">"Jannatun helped us design and implement a new, strong security policy across our organization. His expertise in regulatory compliance was outstanding and professional."</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="heading animate scroll-fade-in">Contact <span>Me!</span></h2>
+
+        <form action="#" class="animate scroll-fade-in">
+            <div class="input-box">
+                <div class="input-field">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="input-field">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+            </div>
+
+            <div class="input-box">
+                <div class="input-field">
+                    <input type="text" placeholder="Mobile Number" required>
+                </div>
+                <div class="input-field">
+                    <input type="text" placeholder="Email Subject" required>
+                </div>
+            </div>
+
+            <div class="textarea-field">
+                <textarea cols="30" rows="10" placeholder="Your Message" required></textarea>
+            </div>
+
+            <div class="btn-box">
+                <button type="submit" class="w-48 h-12 bg-main-color text-bg-color border-main-color text-lg font-semibold rounded-lg transition-all hover:bg-bg-color hover:text-main-color hover:border-main-color">Send Message</button>
+            </div>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-text">
+            <p>Copyright &copy; 2024 by Most. Jannatun Nime | All Rights Reserved.</p>
+        </div>
+
+        <div class="footer-iconTop">
+            <a href="#home"><i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+
+    <script>
+        // --- 1. Typed.js Initialization (for animated text in Home section) ---
+        var typed = new Typed('#typed-text', {
+            strings: [
+                "A Cyber Security Specialist",
+                "A Penetration Tester", 
+                "An OSINT Expert",
+                "A WordPress Security Expert"
+            ],
+            typeSpeed: 70,
+            backSpeed: 50,
+            backDelay: 1000,
+            loop: true
+        });
+
+        // --- 2. Scroll Animation Logic ---
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('header nav a');
+        const header = document.querySelector('header');
+        const menuIcon = document.querySelector('#menu-icon');
+        const navbar = document.querySelector('.navbar');
+
+        // Toggle Navbar on Mobile
+        menuIcon.onclick = () => {
+            menuIcon.classList.toggle('fa-xmark');
+            navbar.classList.toggle('active');
+        };
+
+        // Scroll Logic and Header Sticky
+        window.onscroll = () => {
+            // Header Sticky Effect
+            if (window.scrollY > 100) {
+                header.classList.add('sticky');
+            } else {
+                header.classList.remove('sticky');
+            }
+
+            // Active Link Highlighting & Scroll Fade In
+            sections.forEach(sec => {
+                let top = window.scrollY;
+                let offset = sec.offsetTop - 150;
+                let height = sec.offsetHeight;
+                let id = sec.getAttribute('id');
+                const animateElements = sec.querySelectorAll('.animate.scroll-fade-in');
+
+                // Navigation Link Active State
+                if (top >= offset && top < offset + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
+                    });
+                    
+                    // Show Scroll Fade In Animation
+                    animateElements.forEach(el => {
+                        el.classList.add('show-animate');
+                    });
+
+                } else {
+                    // Initial animation check for elements already in viewport on page load
+                    if (top + window.innerHeight > sec.offsetTop + 100) {
+                        animateElements.forEach(el => {
+                            el.classList.add('show-animate');
+                        });
+                    }
+                }
+            });
+
+            // Remove toggle icon and navbar when click navbar links (scroll)
+            menuIcon.classList.remove('fa-xmark');
+            navbar.classList.remove('active');
+        };
+    </script>
+</body>
+</html>
